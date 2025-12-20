@@ -95,12 +95,22 @@ code{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liber
   overflow: hidden;
 }
 .header__bg{
-  position: absolute; inset: 0;
+  position:absolute; inset:0;
+  z-index:0;
+}
+.header__bg::after{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(60% 60% at 20% 20%, rgba(96,126,255,.22), rgba(0,0,0,0)),
+              radial-gradient(60% 60% at 80% 10%, rgba(62,187,174,.18), rgba(0,0,0,0)),
+              linear-gradient(180deg, rgba(5,9,18,.65), rgba(5,9,18,.92));
+  pointer-events:none;
 }
 .header__video{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:saturate(.9) contrast(1.05);
 }
 .header__overlay{
   position: absolute; inset: 0;
@@ -109,10 +119,16 @@ code{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liber
 
 .header__inner{
   position: relative;
+  z-index: 1;
+
+  position: relative;
   padding-top: 18px;
 }
 
 .nav{
+  position: relative;
+  z-index: 2;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -232,12 +248,14 @@ code{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liber
 }
 .mobileMenu__backdrop{
   position: absolute; inset: 0;
+  z-index: 0;
   background: rgba(0,0,0,.50);
   opacity: 0;
   transition: opacity .22s ease;
 }
 .mobileMenu__panel{
   position: absolute;
+  z-index: 1;
   right: 12px;
   top: 12px;
   width: min(92vw, 360px);
@@ -378,11 +396,11 @@ code{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liber
   background: rgba(255,255,255,.05);
 }
 .case__media{
-  height: 180px;
-  background: linear-gradient(135deg, rgba(124,92,255,.35), rgba(47,211,255,.25));
+  height: 220px;
+  background: url("../assets/case-1.jpg") center/cover no-repeat;
 }
-.case__media--2{ background: linear-gradient(135deg, rgba(47,211,255,.28), rgba(255,255,255,.10)); }
-.case__media--3{ background: linear-gradient(135deg, rgba(124,92,255,.24), rgba(255,255,255,.10)); }
+.case__media--2{ background: url("../assets/case-2.jpg") center/cover no-repeat; }
+.case__media--3{ background: url("../assets/case-3.jpg") center/cover no-repeat; }
 .case__body{ padding: 16px; }
 .case__title{ margin: 0 0 6px; }
 .case__text{ margin: 0 0 10px; color: var(--muted); }
@@ -398,6 +416,10 @@ code{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liber
   font-weight: 600;
   color: rgba(234,240,255,.92);
 }
+
+.chip--icon{ display: inline-flex; align-items: center; gap: 8px; }
+.chip__icon{ opacity: .9; flex: 0 0 auto; }
+.chip__text{ line-height: 1; }
 
 /* Pricing */
 .price{
